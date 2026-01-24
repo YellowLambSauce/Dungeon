@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3 uid="uid://cacrsj32lj13a"]
+
+[ext_resource type="Script" uid="uid://c1a3l62xgkgdd" path="res://color_rect.gd" id="1_i26rj"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = 4.0
+offset_right = -9.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(14, -5)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -564.0
+offset_top = -330.0
+offset_right = -524.0
+offset_bottom = -290.0
+scale = Vector2(28.877176, 16.18283)
+color = Color(0.16378322, 0.2892453, 0.24467078, 1)
+script = ExtResource("1_i26rj")
+
+[node name="Button" type="Button" parent="ColorRect"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 11.739374
+offset_top = 21.875036
+offset_right = 110.73937
+offset_bottom = 78.87504
+scale = Vector2(0.16103227, 0.19786903)
+theme_override_colors/font_hover_pressed_color = Color(0.28321043, 0.28321043, 0.28321043, 1)
+theme_override_font_sizes/font_size = 35
+text = "Press"
+autowrap_trim_flags = 0
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect"]
+texture_filter = 3
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.053668745, 0.14386038)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 100
+text = "Dungeon Game"
+
+[connection signal="pressed" from="ColorRect/Button" to="ColorRect" method="_on_button_pressed"]

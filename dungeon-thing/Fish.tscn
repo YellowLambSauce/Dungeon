@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://2o2d10rdeern"]
+
+[ext_resource type="Texture2D" uid="uid://di4dwwmrwerge" path="res://images/FISH.jpg" id="1_8um3m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2ykt"]
+size = Vector2(151, 362)
+
+[node name="Area2D" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-6, -183)
+rotation = 1.5628384
+texture = ExtResource("1_8um3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-8, -184)
+shape = SubResource("RectangleShape2D_j2ykt")

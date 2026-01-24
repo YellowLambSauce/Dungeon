@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://61x7kudsb7wl"]
+
+[ext_resource type="Script" uid="uid://c38ktbltgg5fw" path="res://bubble.gd" id="1_7ikux"]
+[ext_resource type="Texture2D" uid="uid://ehh5t6ncuoe8" path="res://images/BubbleGuy.png" id="2_o32ex"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ikux"]
+radius = 24.0
+height = 48.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1wts"]
+size = Vector2(39, 35)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Bubble" type="CharacterBody2D" parent="."]
+script = ExtResource("1_7ikux")
+
+[node name="OwchieOwch" type="Area2D" parent="Bubble"]
+position = Vector2(2.5, -2.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bubble/OwchieOwch"]
+position = Vector2(-1.5, -1.5)
+shape = SubResource("CapsuleShape2D_7ikux")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bubble"]
+texture_filter = 3
+position = Vector2(9.000001, -3.0000005)
+rotation = -1.5643126
+texture = ExtResource("2_o32ex")
+
+[node name="Collide" type="CollisionShape2D" parent="Bubble"]
+position = Vector2(2.5, -2.5)
+shape = SubResource("RectangleShape2D_x1wts")
+
+[connection signal="area_entered" from="Bubble/OwchieOwch" to="Bubble" method="_on_owchie_owch_area_entered"]
